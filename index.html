@@ -365,7 +365,75 @@
     font-size: 0.75rem; color: var(--text-soft); text-align: center;
   }
 
-  @media (max-width: 600px) {
+  /* ── MOBILE CARDS ── */
+  .mobile-view { display: none; }
+
+  .mobile-sep {
+    font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 6px 2px; margin-bottom: 8px; margin-top: 16px;
+  }
+  .mobile-sep:first-child { margin-top: 0; }
+  .mobile-sep.morning { color: #92400e; }
+  .mobile-sep.evening { color: #1e40af; }
+
+  .mobile-slot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 10px;
+  }
+
+  .mobile-slot-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-slot-name { font-weight: 700; font-size: 0.875rem; }
+  .mobile-slot-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--text-muted);
+  }
+
+  .mobile-court {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .mobile-court:last-child { border-bottom: none; }
+  .mobile-court.filled { background: var(--green-50); }
+
+  .mc-label {
+    font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-muted); min-width: 58px; flex-shrink: 0;
+  }
+
+  .mc-content { flex: 1; display: flex; align-items: center; gap: 6px; }
+
+  /* read mode */
+  .mc-trener { font-weight: 600; font-size: 0.85rem; flex: 1; }
+  .mc-trener.empty { color: var(--text-soft); font-style: italic; font-weight: 400; font-size: 0.8rem; }
+  .mc-chip {
+    font-size: 0.68rem; font-weight: 600;
+    background: var(--blue-50); color: var(--blue-700);
+    border: 1px solid var(--blue-100);
+    padding: 2px 8px; border-radius: 20px; flex-shrink: 0;
+  }
+
+  /* edit mode — selects side by side */
+  .mc-content .cell-select {
+    flex: 1; margin-bottom: 0;
+    font-size: 0.78rem; padding: 5px 20px 5px 7px;
+  }
+
+  @media (max-width: 680px) {
+    .table-wrapper { display: none; }
+    .mobile-view   { display: block; }
     .container { padding: 16px 12px 56px; }
     header { flex-direction: column; align-items: stretch; }
     .header-actions { justify-content: stretch; }
@@ -595,15 +663,15 @@
     if (!isOwner) return;
     const key = fieldKey(day, slot, court, field);
     plan[key] = value;
-    // update cell filled class
-    const cell = document.querySelector(`[data-court="${day}-${slot}-${court}"]`);
-    if (cell) {
+    // update filled state on both table cell and mobile card
+    document.querySelectorAll(`[data-court="${day}-${slot}-${court}"]`).forEach(el => {
       const t = getValue(day, slot, court, 'trener');
       const g = getValue(day, slot, court, 'grupa');
-      cell.classList.toggle('filled', !!(t || g));
-    }
-    const sel = document.querySelector(`select[data-key="${key}"]`);
-    if (sel) sel.dataset.empty = value ? 'false' : 'true';
+      el.classList.toggle('filled', !!(t || g));
+    });
+    document.querySelectorAll(`select[data-key="${key}"]`).forEach(sel => {
+      sel.dataset.empty = value ? 'false' : 'true';
+    });
 
     try {
       const { planDocRef, setDoc, updateDoc, deleteField } = window._fb;
@@ -698,10 +766,64 @@
       </div>`;
   }
 
+  function renderMobileCourt(day, slotId, court) {
+    const trener = getValue(day, slotId, court.id, 'trener');
+    const grupa  = getValue(day, slotId, court.id, 'grupa');
+    const filled = (trener || grupa) ? 'filled' : '';
+
+    let content;
+    if (isOwner) {
+      const tOpts = ['<option value="">—</option>']
+        .concat(TRENERZY.map(o => `<option value="${o}" ${o === trener ? 'selected' : ''}>${o}</option>`)).join('');
+      const gOpts = ['<option value="">—</option>']
+        .concat(GRUPY.map(o => `<option value="${o}" ${o === grupa ? 'selected' : ''}>${o}</option>`)).join('');
+      content = `
+        <select class="cell-select" title="Trener"
+          data-key="${fieldKey(day, slotId, court.id, 'trener')}" data-empty="${trener ? 'false' : 'true'}"
+          onchange="setValue('${day}','${slotId}','${court.id}','trener',this.value)">${tOpts}</select>
+        <select class="cell-select grupa" title="Grupa"
+          data-key="${fieldKey(day, slotId, court.id, 'grupa')}" data-empty="${grupa ? 'false' : 'true'}"
+          onchange="setValue('${day}','${slotId}','${court.id}','grupa',this.value)">${gOpts}</select>`;
+    } else {
+      content = `
+        <span class="mc-trener ${trener ? '' : 'empty'}">${trener || '—'}</span>
+        ${grupa ? `<span class="mc-chip">${grupa}</span>` : ''}`;
+    }
+
+    return `
+      <div class="mobile-court ${filled}" data-court="${day}-${slotId}-${court.id}">
+        <div class="mc-label">${court.nazwa}</div>
+        <div class="mc-content">${content}</div>
+      </div>`;
+  }
+
+  function renderDayCards(dayId) {
+    const ranoSlots    = SLOTY.filter(s => s.period === 'Rano');
+    const wieczorSlots = SLOTY.filter(s => s.period === 'Wieczór');
+
+    const slotCard = (s) => `
+      <div class="mobile-slot">
+        <div class="mobile-slot-header">
+          <span class="mobile-slot-name">${s.nazwa}</span>
+          <span class="mobile-slot-time">${s.czas}</span>
+        </div>
+        ${BOISKA.map(b => renderMobileCourt(dayId, s.id, b)).join('')}
+      </div>`;
+
+    return `
+      <div class="mobile-view">
+        <div class="mobile-sep morning">☀ Rano</div>
+        ${ranoSlots.map(slotCard).join('')}
+        <div class="mobile-sep evening">🌙 Wieczór</div>
+        ${wieczorSlots.map(slotCard).join('')}
+      </div>`;
+  }
+
   function renderContent() {
     document.getElementById('content').innerHTML = DNI.map(d => `
       <div class="day-content ${d.id === activeDay ? 'active' : ''}" id="day-${d.id}">
         ${renderDayTable(d.id)}
+        ${renderDayCards(d.id)}
       </div>`).join('');
   }
 
