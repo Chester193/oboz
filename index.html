@@ -6,39 +6,40 @@
 <title>Plan Obozu Siatkarskiego</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f8fafc;
+    --bg: #f1f5f9;
     --surface: #ffffff;
-    --surface-2: #f1f5f9;
+    --surface-2: #f8fafc;
     --border: #e2e8f0;
     --border-strong: #cbd5e1;
     --text: #0f172a;
     --text-muted: #64748b;
     --text-soft: #94a3b8;
-
     --blue-50: #eff6ff;
     --blue-100: #dbeafe;
-    --blue-200: #bfdbfe;
     --blue-500: #3b82f6;
     --blue-600: #2563eb;
     --blue-700: #1d4ed8;
     --blue-900: #1e3a8a;
-
+    --green-50: #f0fdf4;
+    --green-200: #bbf7d0;
     --green-500: #10b981;
+    --green-700: #15803d;
+    --amber-50: #fffbeb;
+    --amber-200: #fde68a;
+    --amber-700: #b45309;
     --red-500: #ef4444;
-
-    --radius-sm: 6px;
-    --radius: 10px;
-    --radius-lg: 14px;
-    --radius-xl: 20px;
-
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.04);
-    --shadow-blue: 0 4px 14px rgba(37, 99, 235, 0.18);
+    --radius-sm: 5px;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 18px;
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.05);
+    --shadow-sm: 0 1px 4px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-md: 0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
+    --shadow-lg: 0 12px 28px rgba(15,23,42,0.10), 0 4px 8px rgba(15,23,42,0.05);
+    --shadow-blue: 0 4px 14px rgba(37,99,235,0.20);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,331 +52,193 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body {
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(37, 99, 235, 0.05), transparent);
-    background-attachment: fixed;
-  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px; }
 
-  .container { max-width: 1400px; margin: 0 auto; padding: 28px 24px 80px; }
-
+  /* ── HEADER ── */
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 24px;
-    margin-bottom: 32px;
+    gap: 16px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
   }
 
-  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
 
   .logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+    width: 40px; height: 40px;
+    border-radius: 10px;
     background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--shadow-blue);
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-blue); flex-shrink: 0;
   }
+  .logo svg { width: 26px; height: 26px; }
 
-  .logo svg { width: 32px; height: 32px; }
-
-  .brand-text h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
+  .brand-text h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
   .brand-text .subtitle {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 500;
-    margin-top: 2px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 0.75rem; color: var(--text-muted); font-weight: 500;
+    margin-top: 2px; display: flex; align-items: center; gap: 5px;
   }
 
   .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-soft);
-    transition: background 0.2s;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-soft); transition: background 0.2s;
+    flex-shrink: 0;
   }
   .status-dot.connected { background: var(--green-500); box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
-  .status-dot.editing { background: var(--blue-500); box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
-  .status-dot.error { background: var(--red-500); }
+  .status-dot.editing   { background: var(--blue-500);  box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
+  .status-dot.error     { background: var(--red-500); }
 
-  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-  button, .btn {
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 0.875rem;
-    padding: 9px 14px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: var(--shadow-xs);
-    letter-spacing: -0.01em;
+  button {
+    font-family: inherit; font-weight: 600; font-size: 0.82rem;
+    padding: 7px 12px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); cursor: pointer; transition: all 0.13s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: var(--shadow-xs); letter-spacing: -0.01em;
   }
+  button:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button svg { width: 13px; height: 13px; }
 
-  button:hover {
-    background: var(--surface-2);
-    border-color: var(--border-strong);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-  }
+  button.primary { background: var(--blue-600); color: white; border-color: var(--blue-600); box-shadow: var(--shadow-blue); }
+  button.primary:hover { background: var(--blue-700); border-color: var(--blue-700); }
+  button.danger:hover { background: #fef2f2; color: var(--red-500); border-color: #fecaca; }
 
-  button:active { transform: translateY(0); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-  button.primary {
-    background: var(--blue-600);
-    color: white;
-    border-color: var(--blue-600);
-    box-shadow: var(--shadow-blue);
-  }
-
-  button.primary:hover {
-    background: var(--blue-700);
-    border-color: var(--blue-700);
-  }
-
-  button.danger:hover {
-    background: #fef2f2;
-    color: var(--red-500);
-    border-color: #fecaca;
-  }
-
-  button svg { width: 14px; height: 14px; }
-
-  .info-strip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 14px 18px;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    box-shadow: var(--shadow-xs);
-  }
-
-  .info-strip svg { width: 18px; height: 18px; color: var(--blue-600); flex-shrink: 0; }
-  .info-strip strong { color: var(--text); font-weight: 600; }
-
-  .read-only-banner {
-    background: linear-gradient(to right, var(--blue-50), #f0f9ff);
-    border: 1px solid var(--blue-100);
-    border-radius: var(--radius-lg);
-    padding: 12px 18px;
-    margin-bottom: 24px;
-    display: none;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.875rem;
-    color: var(--blue-900);
-  }
-
-  .read-only-banner.show { display: flex; }
-  .read-only-banner svg { width: 18px; height: 18px; color: var(--blue-600); flex-shrink: 0; }
-
+  /* ── TABS ── */
   .tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 28px;
-    background: var(--surface);
-    padding: 6px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-xs);
-    overflow-x: auto;
+    display: flex; gap: 4px; margin-bottom: 20px;
+    background: var(--surface); padding: 5px;
+    border-radius: var(--radius-lg); border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs); overflow-x: auto;
   }
 
   .tab {
-    flex: 1;
-    min-width: 100px;
-    padding: 10px 16px;
-    border: none;
-    background: transparent;
-    border-radius: var(--radius);
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    transition: all 0.15s ease;
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+    flex: 1; min-width: 80px; padding: 8px 14px;
+    border: none; background: transparent; border-radius: var(--radius);
+    cursor: pointer; font-weight: 600; font-size: 0.82rem;
+    color: var(--text-muted); transition: all 0.13s ease;
+    box-shadow: none; display: flex; flex-direction: column;
+    align-items: center; gap: 1px;
   }
-
-  .tab:hover { background: var(--surface-2); color: var(--text); transform: none; box-shadow: none; }
+  .tab:hover { background: var(--surface-2); color: var(--text); }
   .tab.active { background: var(--blue-600); color: white; box-shadow: var(--shadow-blue); }
   .tab.active:hover { background: var(--blue-700); }
+  .tab .day-label { font-size: 0.88rem; font-weight: 700; }
+  .tab .day-meta  { font-size: 0.65rem; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.05em; }
 
-  .tab .day-label { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; }
-  .tab .day-meta { font-size: 0.7rem; opacity: 0.7; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
-
-  .day-content { display: none; animation: fadeIn 0.25s ease; }
+  /* ── DAY CONTENT ── */
+  .day-content { display: none; animation: fadeIn 0.2s ease; }
   .day-content.active { display: block; }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
-  .slots-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 20px;
-  }
-
-  .slot {
-    background: var(--surface);
-    border: 1px solid var(--border);
+  /* ── SCHEDULE TABLE ── */
+  .table-wrapper {
+    overflow-x: auto;
     border-radius: var(--radius-lg);
-    overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.2s;
+    border: 1px solid var(--border);
+    background: var(--surface);
   }
 
-  .slot:hover { box-shadow: var(--shadow-md); }
-
-  .slot-header {
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(to bottom, var(--surface), var(--surface-2));
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
   }
 
-  .slot-header-left { display: flex; align-items: center; gap: 10px; }
-
-  .slot-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--blue-50);
-    color: var(--blue-600);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .slot-icon svg { width: 16px; height: 16px; }
-  .slot-icon.evening { background: #fef3c7; color: #b45309; }
-
-  .slot-info .slot-title { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; }
-  .slot-info .slot-period {
-    font-size: 0.7rem;
-    color: var(--text-soft);
+  .schedule-table thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
   }
 
+  .schedule-table thead th:first-child {
+    width: 115px;
+    border-right: 1px solid var(--border);
+  }
+
+  .schedule-table thead th:not(:first-child) {
+    border-left: 1px solid var(--border);
+  }
+
+  .schedule-table tbody tr { border-bottom: 1px solid var(--border); }
+  .schedule-table tbody tr:last-child { border-bottom: none; }
+
+  /* section separator row */
+  .sep-row td {
+    padding: 7px 14px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .sep-row.morning td { color: #92400e; background: #fffbeb; border-top: 1px solid var(--border); }
+  .sep-row.evening td { color: #1e40af; background: #eff6ff; border-top: 1px solid var(--border); }
+
+  /* time cell */
+  .time-cell {
+    padding: 14px;
+    vertical-align: middle;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    background: var(--surface-2);
+  }
+  .slot-name {
+    font-weight: 700; font-size: 0.85rem; color: var(--text);
+    margin-bottom: 3px;
+  }
   .slot-time {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--blue-700);
-    background: var(--blue-50);
-    padding: 5px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--blue-100);
+    font-size: 0.72rem; color: var(--text-muted);
   }
 
-  .courts-layout { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .courts-row { display: grid; gap: 10px; }
-  .courts-row.row-top { grid-template-columns: 1fr 1fr; }
-  .courts-row.row-single { grid-template-columns: 1fr; max-width: 65%; margin: 0 auto; }
-
-  .court {
-    background: var(--blue-50);
-    border: 1px solid var(--blue-100);
-    border-radius: var(--radius);
+  /* court cell */
+  .court-cell {
     padding: 10px 12px;
-    position: relative;
-    transition: all 0.2s;
+    vertical-align: top;
+    border-left: 1px solid var(--border);
+    min-width: 140px;
+    transition: background 0.15s;
   }
 
-  .court::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 14px;
-    right: 14px;
-    height: 1px;
-    background: var(--blue-200);
-    transform: translateY(-50%);
-    opacity: 0.6;
+  .court-cell.filled { background: var(--green-50); }
+
+  /* READ-ONLY display */
+  .cell-trener {
+    font-weight: 600; font-size: 0.85rem; color: var(--text);
+    margin-bottom: 3px;
   }
-
-  .court.filled {
-    background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
-    border-color: #bbf7d0;
+  .cell-trener.empty { color: var(--text-soft); font-weight: 400; font-style: italic; font-size: 0.8rem; }
+  .cell-grupa {
+    font-size: 0.78rem; color: var(--text-muted); font-weight: 500;
   }
-  .court.filled::before { background: #86efac; }
+  .cell-grupa.empty { display: none; }
 
-  .court-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--text);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--surface);
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    width: fit-content;
-    position: relative;
-    z-index: 1;
-    border: 1px solid var(--border);
-    text-transform: uppercase;
-  }
-
-  .court-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-500); }
-  .court.filled .court-dot { background: var(--green-500); }
-
-  .court-fields { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
-  .field-group { display: flex; flex-direction: column; gap: 3px; }
-
-  .field-group label {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding-left: 2px;
-  }
-
-  select {
+  /* EDIT selects inside table cells */
+  .cell-select {
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    padding: 7px 28px 7px 10px;
+    padding: 5px 22px 5px 8px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
@@ -383,347 +246,222 @@
     width: 100%;
     border-radius: var(--radius-sm);
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' viewBox='0 0 9 5'%3E%3Cpath d='M1 1l3.5 3L8 1' stroke='%2364748b' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 10px center;
-    transition: all 0.15s;
+    background-position: right 8px center;
+    transition: border-color 0.13s;
+    margin-bottom: 5px;
+    display: block;
   }
-
-  select:hover:not(:disabled) { border-color: var(--border-strong); }
-
-  select:focus {
+  .cell-select:last-child { margin-bottom: 0; }
+  .cell-select:hover:not(:disabled) { border-color: var(--border-strong); }
+  .cell-select:focus {
     outline: none;
     border-color: var(--blue-500);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.14);
   }
-
-  select[data-empty="false"] {
-    border-color: var(--blue-200);
-    background-color: var(--blue-50);
-    color: var(--blue-900);
+  .cell-select[data-empty="false"] {
+    border-color: var(--green-200);
+    background-color: var(--green-50);
+    color: var(--green-700);
     font-weight: 600;
   }
-
-  select:disabled {
-    background-image: none;
-    cursor: default;
-    padding-right: 10px;
-    opacity: 1;
-  }
-
-  .readonly-value {
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    width: 100%;
-    border-radius: var(--radius-sm);
-    min-height: 32px;
-    display: flex;
-    align-items: center;
-  }
-
-  .readonly-value.has-value {
-    border-color: var(--blue-200);
+  .cell-select.grupa[data-empty="false"] {
+    border-color: var(--blue-100);
     background-color: var(--blue-50);
     color: var(--blue-900);
-    font-weight: 600;
   }
 
-  .readonly-value.empty {
-    color: var(--text-soft);
-    font-style: italic;
-  }
-
+  /* ── MODALS ── */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    padding: 20px;
-    animation: fadeIn 0.15s ease;
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,0.45);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: none; justify-content: center; align-items: center;
+    z-index: 100; padding: 20px;
   }
-
   .modal-overlay.active { display: flex; }
 
   .modal {
-    background: var(--surface);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
-    max-width: 440px;
-    width: 100%;
-    padding: 28px;
-    animation: modalIn 0.2s ease;
+    background: var(--surface); border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg); max-width: 400px; width: 100%;
+    padding: 26px; animation: modalIn 0.18s ease;
   }
-
   @keyframes modalIn {
-    from { opacity: 0; transform: scale(0.95) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from { opacity: 0; transform: scale(0.96) translateY(6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   .modal-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--blue-50);
-    color: var(--blue-600);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--blue-50); color: var(--blue-600);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
   }
-
   .modal-icon.danger { background: #fef2f2; color: var(--red-500); }
-  .modal-icon svg { width: 22px; height: 22px; }
+  .modal-icon svg { width: 20px; height: 20px; }
 
-  .modal h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
+  .modal h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .modal p  { color: var(--text-muted); line-height: 1.5; font-size: 0.875rem; margin-bottom: 14px; }
 
-  .modal p {
-    color: var(--text-muted);
-    line-height: 1.5;
-    font-size: 0.9rem;
-    margin-bottom: 16px;
-  }
-
-  .modal-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
-
+  .modal-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px; }
   .modal-form input {
-    font-family: inherit;
-    font-size: 0.9rem;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    width: 100%;
-    transition: all 0.15s;
-    background: var(--surface);
-    color: var(--text);
+    font-family: inherit; font-size: 0.875rem;
+    padding: 9px 11px; border: 1px solid var(--border);
+    border-radius: var(--radius); width: 100%;
+    transition: all 0.13s; background: var(--surface); color: var(--text);
   }
-
   .modal-form input:focus {
-    outline: none;
-    border-color: var(--blue-500);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    outline: none; border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
   }
 
-  .modal-error {
-    color: var(--red-500);
-    font-size: 0.8rem;
-    margin-top: 4px;
-    display: none;
-  }
+  .modal-error { color: var(--red-500); font-size: 0.78rem; margin-top: 2px; display: none; }
   .modal-error.show { display: block; }
 
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 20px;
-  }
+  .modal-actions { display: flex; gap: 7px; justify-content: flex-end; margin-top: 18px; }
 
-  button.confirm-danger {
-    background: var(--red-500);
-    color: white;
-    border-color: var(--red-500);
-  }
-  button.confirm-danger:hover {
-    background: #dc2626;
-    border-color: #dc2626;
-    color: white;
-  }
+  button.confirm-danger { background: var(--red-500); color: white; border-color: var(--red-500); }
+  button.confirm-danger:hover { background: #dc2626; border-color: #dc2626; }
 
-  input[type="file"] { display: none; }
-
+  /* ── TOAST ── */
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--text);
-    color: white;
-    padding: 11px 18px;
-    border-radius: var(--radius);
-    font-weight: 500;
-    font-size: 0.875rem;
-    z-index: 200;
-    transition: transform 0.25s ease;
-    box-shadow: var(--shadow-lg);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    position: fixed; bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(70px);
+    background: var(--text); color: white;
+    padding: 10px 16px; border-radius: var(--radius);
+    font-weight: 500; font-size: 0.82rem;
+    z-index: 200; transition: transform 0.22s ease;
+    box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 7px;
   }
-
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast svg { width: 16px; height: 16px; color: var(--green-500); }
+  .toast svg { width: 14px; height: 14px; color: var(--green-500); }
   .toast.error svg { color: var(--red-500); }
 
-  footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--text-soft);
-    text-align: center;
-  }
-
+  /* ── LOADING ── */
   .loading-overlay {
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    z-index: 1000;
-    transition: opacity 0.3s;
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 14px; z-index: 1000; transition: opacity 0.3s;
   }
-
   .loading-overlay.hidden { opacity: 0; pointer-events: none; }
-
   .spinner {
-    width: 40px;
-    height: 40px;
+    width: 36px; height: 36px;
     border: 3px solid var(--blue-100);
     border-top-color: var(--blue-600);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    border-radius: 50%; animation: spin 0.75s linear infinite;
   }
-
   @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { color: var(--text-muted); font-size: 0.875rem; font-weight: 500; }
 
-  .loading-text { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
-
+  /* ── OWNER VISIBILITY ── */
   .owner-only { display: none; }
   body.is-owner .owner-only { display: inline-flex; }
-  body.is-owner .login-btn { display: none; }
+  body.is-owner .login-btn  { display: none; }
+
+  footer {
+    margin-top: 36px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem; color: var(--text-soft); text-align: center;
+  }
 
   @media (max-width: 600px) {
-    .container { padding: 20px 16px 60px; }
+    .container { padding: 16px 12px 56px; }
     header { flex-direction: column; align-items: stretch; }
     .header-actions { justify-content: stretch; }
     .header-actions button { flex: 1; justify-content: center; }
-    .courts-row.row-single { max-width: 100%; }
-    .tab { min-width: 70px; padding: 8px 10px; }
-    .tab .day-label { font-size: 0.85rem; }
+    .tab { min-width: 65px; padding: 7px 8px; }
   }
 </style>
 </head>
 <body>
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="spinner"></div>
-    <div class="loading-text">Łączenie z bazą...</div>
-  </div>
 
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo">
-          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="16" r="13" stroke="white" stroke-width="2"/>
-            <path d="M16 3 Q 8 16 16 29" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M16 3 Q 24 16 16 29" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M3 16 Q 16 8 29 16" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M3 16 Q 16 24 29 16" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          </svg>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Łączenie z bazą...</div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="13" stroke="white" stroke-width="2"/>
+          <path d="M16 3 Q 8 16 16 29" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M16 3 Q 24 16 16 29" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M3 16 Q 16 8 29 16" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M3 16 Q 16 24 29 16" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Plan Obozu Siatkarskiego</h1>
+        <div class="subtitle">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Łączenie...</span>
         </div>
-        <div class="brand-text">
-          <h1>Plan Obozu Siatkarskiego</h1>
-          <div class="subtitle">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">Łączenie...</span>
-          </div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button onclick="exportCSV()" class="owner-only primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Eksport CSV
-        </button>
-        <button onclick="confirmReset()" class="owner-only danger">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-          Reset
-        </button>
-        <button onclick="logoutOwner()" class="owner-only">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Wyloguj
-        </button>
-        <button onclick="openLogin()" class="login-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Edytuj
-        </button>
-      </div>
-    </header>
-
-    <div class="read-only-banner" id="readOnlyBanner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Tryb podglądu — plan aktualizuje się automatycznie. Tylko organizator może edytować.</span>
-    </div>
-
-    <div class="info-strip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-      <span><strong>Układ boisk:</strong> Boiska 1 i 2 (poprzecznie u góry) → Boisko 3 → Boisko 4 → Boisko 5</span>
-    </div>
-
-    <div class="tabs" id="tabs"></div>
-    <div id="content"></div>
-
-    <footer>
-      Dane synchronizowane w czasie rzeczywistym przez Firebase
-    </footer>
-  </div>
-
-  <!-- Login modal -->
-  <div class="modal-overlay" id="loginModal">
-    <div class="modal">
-      <div class="modal-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
-      <h2>Logowanie organizatora</h2>
-      <p>Zaloguj się aby edytować plan. Trenerzy widzą zmiany na żywo.</p>
-      <div class="modal-form">
-        <input type="email" id="loginEmail" placeholder="email" autocomplete="username">
-        <input type="password" id="loginPassword" placeholder="hasło" autocomplete="current-password">
-        <div class="modal-error" id="loginError"></div>
-      </div>
-      <div class="modal-actions">
-        <button onclick="closeLogin()">Anuluj</button>
-        <button onclick="submitLogin()" class="primary" id="loginSubmit">Zaloguj</button>
       </div>
     </div>
-  </div>
+    <div class="header-actions">
+      <button onclick="confirmReset()" class="owner-only danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        Wyczyść plan
+      </button>
+      <button onclick="logoutOwner()" class="owner-only">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Wyloguj
+      </button>
+      <button onclick="openLogin()" class="login-btn primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Edytuj
+      </button>
+    </div>
+  </header>
 
-  <!-- Reset modal -->
-  <div class="modal-overlay" id="resetModal">
-    <div class="modal">
-      <div class="modal-icon danger">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      </div>
-      <h2>Wyczyścić cały plan?</h2>
-      <p>Ta akcja usunie wszystkie wpisy w bazie. Trenerzy zobaczą pusty plan natychmiast. Operacji nie da się cofnąć.</p>
-      <div class="modal-actions">
-        <button onclick="closeReset()">Anuluj</button>
-        <button onclick="resetAll()" class="confirm-danger">Tak, wyczyść</button>
-      </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <footer>Dane synchronizowane w czasie rzeczywistym · Firebase</footer>
+</div>
+
+<!-- Login modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h2>Logowanie organizatora</h2>
+    <p>Trenerzy widzą zmiany na żywo — nie muszą się logować.</p>
+    <div class="modal-form">
+      <input type="email"    id="loginEmail"    placeholder="Email"  autocomplete="username">
+      <input type="password" id="loginPassword" placeholder="Hasło"  autocomplete="current-password">
+      <div class="modal-error" id="loginError"></div>
+    </div>
+    <div class="modal-actions">
+      <button onclick="closeLogin()">Anuluj</button>
+      <button onclick="submitLogin()" class="primary" id="loginSubmit">Zaloguj</button>
     </div>
   </div>
+</div>
 
-  <div class="toast" id="toast">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toastMsg">OK</span>
+<!-- Reset modal -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <div class="modal-icon danger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h2>Wyczyścić cały plan?</h2>
+    <p>Usunie wszystkie wpisy. Trenerzy zobaczą pusty plan natychmiast. Nie da się cofnąć.</p>
+    <div class="modal-actions">
+      <button onclick="closeReset()">Anuluj</button>
+      <button onclick="resetAll()" class="confirm-danger">Tak, wyczyść</button>
+    </div>
   </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">OK</span>
+</div>
 
 <!-- ============ FIREBASE ============ -->
 <script type="module">
@@ -735,9 +473,6 @@
     getFirestore, doc, onSnapshot, setDoc, updateDoc, deleteField
   } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
-  // ============================================================
-  // !!! TUTAJ WKLEJ KONFIG Z FIREBASE CONSOLE !!!
-  // ============================================================
   const firebaseConfig = {
     apiKey: "AIzaSyCpDd9tSoyBwdk5MwQPfv-Zm-VKw13ZsfM",
     authDomain: "oboz-63a33.firebaseapp.com",
@@ -746,7 +481,6 @@
     messagingSenderId: "550730928987",
     appId: "1:550730928987:web:6cb5b539be6739463ec07e"
   };
-  // ============================================================
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -755,22 +489,12 @@
 
   await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-  window._fb = {
-    auth, db, planDocRef,
-    signIn: signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged,
-    onSnapshot,
-    setDoc,
-    updateDoc,
-    deleteField
-  };
-
+  window._fb = { auth, db, planDocRef, signIn: signInWithEmailAndPassword, signOut, onAuthStateChanged, onSnapshot, setDoc, updateDoc, deleteField };
   window.dispatchEvent(new Event('firebaseReady'));
 </script>
 
 <script>
-  // ============ KONFIGURACJA - tu edytuj listy ============
+  // ── KONFIGURACJA ─────────────────────────────────────────
   const TRENERZY = [
     'Trener 1',
     'Trener 2',
@@ -803,19 +527,18 @@
   ];
 
   const BOISKA = [
-    { id: 'b1', nazwa: 'Boisko 1', wiersz: 'top' },
-    { id: 'b2', nazwa: 'Boisko 2', wiersz: 'top' },
-    { id: 'b3', nazwa: 'Boisko 3', wiersz: 'mid1' },
-    { id: 'b4', nazwa: 'Boisko 4', wiersz: 'mid2' },
-    { id: 'b5', nazwa: 'Boisko 5', wiersz: 'mid3' }
+    { id: 'b1', nazwa: 'Boisko 1' },
+    { id: 'b2', nazwa: 'Boisko 2' },
+    { id: 'b3', nazwa: 'Boisko 3' },
+    { id: 'b4', nazwa: 'Boisko 4' },
+    { id: 'b5', nazwa: 'Boisko 5' }
   ];
-  // =========================================================
+  // ─────────────────────────────────────────────────────────
 
   let plan = {};
   let activeDay = DNI[0].id;
   let isOwner = false;
   let firebaseReady = false;
-  let unsubscribePlan = null;
 
   function fieldKey(day, slot, court, field) {
     return `${day}_${slot}_${court}_${field}`;
@@ -825,6 +548,7 @@
     return plan[fieldKey(day, slot, court, field)] || '';
   }
 
+  // ── FIREBASE ─────────────────────────────────────────────
   window.addEventListener('firebaseReady', () => {
     firebaseReady = true;
     const { auth, planDocRef, onAuthStateChanged, onSnapshot } = window._fb;
@@ -832,29 +556,28 @@
     onAuthStateChanged(auth, (user) => {
       isOwner = !!user;
       document.body.classList.toggle('is-owner', isOwner);
-      document.getElementById('readOnlyBanner').classList.toggle('show', !isOwner);
       updateStatus();
       renderContent();
     });
 
-    unsubscribePlan = onSnapshot(planDocRef,
+    onSnapshot(planDocRef,
       (snap) => {
         plan = snap.exists() ? snap.data() : {};
-        hideLoadingOverlay();
+        hideLoading();
         updateStatus();
         renderContent();
       },
       (err) => {
-        console.error('Firestore error:', err);
+        console.error(err);
         showToast('Błąd połączenia z bazą', true);
         document.getElementById('statusDot').className = 'status-dot error';
         document.getElementById('statusText').textContent = 'Brak połączenia';
-        hideLoadingOverlay();
+        hideLoading();
       }
     );
   });
 
-  function hideLoadingOverlay() {
+  function hideLoading() {
     const o = document.getElementById('loadingOverlay');
     o.classList.add('hidden');
     setTimeout(() => o.style.display = 'none', 300);
@@ -863,54 +586,42 @@
   function updateStatus() {
     const dot = document.getElementById('statusDot');
     const txt = document.getElementById('statusText');
-    if (!firebaseReady) {
-      dot.className = 'status-dot';
-      txt.textContent = 'Łączenie...';
-    } else if (isOwner) {
-      dot.className = 'status-dot editing';
-      txt.textContent = 'Tryb edycji · sync na żywo';
-    } else {
-      dot.className = 'status-dot connected';
-      txt.textContent = 'Podgląd na żywo';
-    }
+    if (!firebaseReady) { dot.className = 'status-dot'; txt.textContent = 'Łączenie...'; }
+    else if (isOwner)   { dot.className = 'status-dot editing';   txt.textContent = 'Tryb edycji · sync na żywo'; }
+    else                { dot.className = 'status-dot connected'; txt.textContent = 'Podgląd na żywo'; }
   }
 
   async function setValue(day, slot, court, field, value) {
     if (!isOwner) return;
     const key = fieldKey(day, slot, court, field);
     plan[key] = value;
-    updateCourtFilledState(day, slot, court);
-    const selectEl = document.querySelector(`select[data-key="${key}"]`);
-    if (selectEl) selectEl.dataset.empty = value ? 'false' : 'true';
+    // update cell filled class
+    const cell = document.querySelector(`[data-court="${day}-${slot}-${court}"]`);
+    if (cell) {
+      const t = getValue(day, slot, court, 'trener');
+      const g = getValue(day, slot, court, 'grupa');
+      cell.classList.toggle('filled', !!(t || g));
+    }
+    const sel = document.querySelector(`select[data-key="${key}"]`);
+    if (sel) sel.dataset.empty = value ? 'false' : 'true';
 
     try {
       const { planDocRef, setDoc, updateDoc, deleteField } = window._fb;
       if (value === '') {
-        try {
-          await updateDoc(planDocRef, { [key]: deleteField() });
-        } catch (e) {}
+        try { await updateDoc(planDocRef, { [key]: deleteField() }); } catch {}
       } else {
         await setDoc(planDocRef, { [key]: value }, { merge: true });
       }
     } catch (err) {
-      console.error('Save error:', err);
+      console.error(err);
       showToast('Błąd zapisu', true);
     }
   }
   window.setValue = setValue;
 
-  function updateCourtFilledState(day, slot, court) {
-    const el = document.querySelector(`[data-court="${day}-${slot}-${court}"]`);
-    if (!el) return;
-    const trener = getValue(day, slot, court, 'trener');
-    const grupa = getValue(day, slot, court, 'grupa');
-    if (trener || grupa) el.classList.add('filled');
-    else el.classList.remove('filled');
-  }
-
+  // ── RENDER ───────────────────────────────────────────────
   function renderTabs() {
-    const tabs = document.getElementById('tabs');
-    tabs.innerHTML = DNI.map(d => `
+    document.getElementById('tabs').innerHTML = DNI.map(d => `
       <button class="tab ${d.id === activeDay ? 'active' : ''}" onclick="switchDay('${d.id}')">
         <span class="day-label">${d.nazwa}</span>
         <span class="day-meta">${d.skrot}</span>
@@ -918,222 +629,138 @@
     `).join('');
   }
 
-  function switchDay(dayId) {
-    activeDay = dayId;
-    renderTabs();
-    renderContent();
-  }
+  function switchDay(id) { activeDay = id; renderTabs(); renderContent(); }
   window.switchDay = switchDay;
 
-  function renderCourtField(day, slot, court, field, options) {
-    const currentVal = getValue(day, slot, court.id, field);
-    const label = field === 'trener' ? 'Trener' : 'Grupa';
+  function renderCourtCell(day, slotId, court) {
+    const trener = getValue(day, slotId, court.id, 'trener');
+    const grupa  = getValue(day, slotId, court.id, 'grupa');
+    const filled = (trener || grupa) ? 'filled' : '';
 
     if (isOwner) {
-      const opts = ['<option value="">—</option>']
-        .concat(options.map(o =>
-          `<option value="${o}" ${o === currentVal ? 'selected' : ''}>${o}</option>`
-        )).join('');
+      const tOpts = ['<option value="">—</option>']
+        .concat(TRENERZY.map(o => `<option value="${o}" ${o === trener ? 'selected' : ''}>${o}</option>`))
+        .join('');
+      const gOpts = ['<option value="">—</option>']
+        .concat(GRUPY.map(o => `<option value="${o}" ${o === grupa ? 'selected' : ''}>${o}</option>`))
+        .join('');
       return `
-        <div class="field-group">
-          <label>${label}</label>
-          <select data-key="${fieldKey(day, slot, court.id, field)}" data-empty="${currentVal ? 'false' : 'true'}"
-                  onchange="setValue('${day}','${slot}','${court.id}','${field}',this.value)">
-            ${opts}
-          </select>
-        </div>
-      `;
+        <td class="court-cell ${filled}" data-court="${day}-${slotId}-${court.id}">
+          <select class="cell-select" title="Trener"
+            data-key="${fieldKey(day, slotId, court.id, 'trener')}"
+            data-empty="${trener ? 'false' : 'true'}"
+            onchange="setValue('${day}','${slotId}','${court.id}','trener',this.value)">${tOpts}</select>
+          <select class="cell-select grupa" title="Grupa"
+            data-key="${fieldKey(day, slotId, court.id, 'grupa')}"
+            data-empty="${grupa ? 'false' : 'true'}"
+            onchange="setValue('${day}','${slotId}','${court.id}','grupa',this.value)">${gOpts}</select>
+        </td>`;
     } else {
-      const display = currentVal || '—';
-      const cls = currentVal ? 'has-value' : 'empty';
       return `
-        <div class="field-group">
-          <label>${label}</label>
-          <div class="readonly-value ${cls}">${display}</div>
-        </div>
-      `;
+        <td class="court-cell ${filled}" data-court="${day}-${slotId}-${court.id}">
+          <div class="cell-trener ${trener ? '' : 'empty'}">${trener || '—'}</div>
+          <div class="cell-grupa  ${grupa  ? '' : 'empty'}">${grupa}</div>
+        </td>`;
     }
   }
 
-  function renderCourt(day, slot, court) {
-    const trener = getValue(day, slot, court.id, 'trener');
-    const grupa = getValue(day, slot, court.id, 'grupa');
-    const filled = (trener || grupa) ? 'filled' : '';
-    return `
-      <div class="court ${filled}" data-court="${day}-${slot}-${court.id}">
-        <div class="court-label"><span class="court-dot"></span>${court.nazwa}</div>
-        <div class="court-fields">
-          ${renderCourtField(day, slot, court, 'trener', TRENERZY)}
-          ${renderCourtField(day, slot, court, 'grupa', GRUPY)}
-        </div>
-      </div>
-    `;
-  }
+  function renderDayTable(dayId) {
+    const ranoSlots    = SLOTY.filter(s => s.period === 'Rano');
+    const wieczorSlots = SLOTY.filter(s => s.period === 'Wieczór');
 
-  function renderSlot(day, slot) {
-    const topCourts = BOISKA.filter(b => b.wiersz === 'top');
-    const mid1 = BOISKA.find(b => b.wiersz === 'mid1');
-    const mid2 = BOISKA.find(b => b.wiersz === 'mid2');
-    const mid3 = BOISKA.find(b => b.wiersz === 'mid3');
+    const courtHeaders = BOISKA.map(b => `<th>${b.nazwa}</th>`).join('');
 
-    const isEvening = slot.period === 'Wieczór';
-    const iconSvg = isEvening
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const renderRows = (slots) => slots.map(s => `
+      <tr>
+        <td class="time-cell">
+          <div class="slot-name">${s.nazwa}</div>
+          <div class="slot-time">${s.czas}</div>
+        </td>
+        ${BOISKA.map(b => renderCourtCell(dayId, s.id, b)).join('')}
+      </tr>`).join('');
 
     return `
-      <div class="slot">
-        <div class="slot-header">
-          <div class="slot-header-left">
-            <div class="slot-icon ${isEvening ? 'evening' : ''}">${iconSvg}</div>
-            <div class="slot-info">
-              <div class="slot-title">${slot.nazwa}</div>
-              <div class="slot-period">${slot.period}</div>
-            </div>
-          </div>
-          <div class="slot-time">${slot.czas}</div>
-        </div>
-        <div class="courts-layout">
-          <div class="courts-row row-top">
-            ${topCourts.map(c => renderCourt(day, slot.id, c)).join('')}
-          </div>
-          <div class="courts-row row-single">${renderCourt(day, slot.id, mid1)}</div>
-          <div class="courts-row row-single">${renderCourt(day, slot.id, mid2)}</div>
-          <div class="courts-row row-single">${renderCourt(day, slot.id, mid3)}</div>
-        </div>
-      </div>
-    `;
+      <div class="table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Czas</th>
+              ${courtHeaders}
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sep-row morning"><td colspan="${BOISKA.length + 1}">☀ Rano</td></tr>
+            ${renderRows(ranoSlots)}
+            <tr class="sep-row evening"><td colspan="${BOISKA.length + 1}">🌙 Wieczór</td></tr>
+            ${renderRows(wieczorSlots)}
+          </tbody>
+        </table>
+      </div>`;
   }
 
   function renderContent() {
-    const content = document.getElementById('content');
-    content.innerHTML = DNI.map(d => `
+    document.getElementById('content').innerHTML = DNI.map(d => `
       <div class="day-content ${d.id === activeDay ? 'active' : ''}" id="day-${d.id}">
-        <div class="slots-grid">
-          ${SLOTY.map(s => renderSlot(d.id, s)).join('')}
-        </div>
-      </div>
-    `).join('');
+        ${renderDayTable(d.id)}
+      </div>`).join('');
   }
 
+  // ── LOGIN ─────────────────────────────────────────────────
   function openLogin() {
     document.getElementById('loginModal').classList.add('active');
     document.getElementById('loginError').classList.remove('show');
     setTimeout(() => document.getElementById('loginEmail').focus(), 50);
   }
-  window.openLogin = openLogin;
-
   function closeLogin() {
     document.getElementById('loginModal').classList.remove('active');
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginPassword').value = '';
   }
+  window.openLogin = openLogin;
   window.closeLogin = closeLogin;
 
   async function submitLogin() {
-    const email = document.getElementById('loginEmail').value.trim();
+    const email    = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
-    const errEl = document.getElementById('loginError');
-    const submitBtn = document.getElementById('loginSubmit');
+    const errEl    = document.getElementById('loginError');
+    const btn      = document.getElementById('loginSubmit');
 
     if (!email || !password) {
-      errEl.textContent = 'Wpisz email i hasło';
-      errEl.classList.add('show');
-      return;
+      errEl.textContent = 'Wpisz email i hasło'; errEl.classList.add('show'); return;
     }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Logowanie...';
-    errEl.classList.remove('show');
-
+    btn.disabled = true; btn.textContent = 'Logowanie...'; errEl.classList.remove('show');
     try {
       await window._fb.signIn(window._fb.auth, email, password);
-      closeLogin();
-      showToast('Zalogowano');
+      closeLogin(); showToast('Zalogowano');
     } catch (err) {
-      console.error(err);
-      const msg = err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found'
+      const msg = ['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(err.code)
         ? 'Niepoprawny email lub hasło'
-        : 'Błąd logowania: ' + (err.message || err.code);
-      errEl.textContent = msg;
-      errEl.classList.add('show');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Zaloguj';
-    }
+        : 'Błąd: ' + (err.message || err.code);
+      errEl.textContent = msg; errEl.classList.add('show');
+    } finally { btn.disabled = false; btn.textContent = 'Zaloguj'; }
   }
   window.submitLogin = submitLogin;
 
   async function logoutOwner() {
-    try {
-      await window._fb.signOut(window._fb.auth);
-      showToast('Wylogowano');
-    } catch (err) {
-      showToast('Błąd wylogowania', true);
-    }
+    try { await window._fb.signOut(window._fb.auth); showToast('Wylogowano'); }
+    catch { showToast('Błąd wylogowania', true); }
   }
   window.logoutOwner = logoutOwner;
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && document.getElementById('loginModal').classList.contains('active')) {
-      submitLogin();
-    }
-    if (e.key === 'Escape') {
-      closeLogin();
-      closeReset();
-    }
-  });
-
-  function exportCSV() {
-    const headers = ['Dzien', 'Slot', 'Czas', 'Boisko', 'Trener', 'Grupa'];
-    const rows = [headers];
-    for (const dzien of DNI) {
-      for (const slot of SLOTY) {
-        for (const boisko of BOISKA) {
-          const trener = getValue(dzien.id, slot.id, boisko.id, 'trener');
-          const grupa = getValue(dzien.id, slot.id, boisko.id, 'grupa');
-          rows.push([dzien.nazwa, slot.nazwa, slot.czas, boisko.nazwa, trener, grupa]);
-        }
-      }
-    }
-    const csv = rows.map(r =>
-      r.map(cell => {
-        const s = String(cell || '');
-        return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-      }).join(',')
-    ).join('\n');
-
-    const bom = '﻿';
-    const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const date = new Date().toISOString().slice(0, 10);
-    a.download = `oboz-plan-${date}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Wyeksportowano CSV');
-  }
-  window.exportCSV = exportCSV;
-
+  // ── RESET ────────────────────────────────────────────────
   function confirmReset() { document.getElementById('resetModal').classList.add('active'); }
-  function closeReset() { document.getElementById('resetModal').classList.remove('active'); }
+  function closeReset()   { document.getElementById('resetModal').classList.remove('active'); }
   window.confirmReset = confirmReset;
   window.closeReset = closeReset;
 
   async function resetAll() {
     if (!isOwner) return;
-    try {
-      await window._fb.setDoc(window._fb.planDocRef, {});
-      closeReset();
-      showToast('Wyczyszczono');
-    } catch (err) {
-      console.error(err);
-      showToast('Błąd resetu', true);
-    }
+    try { await window._fb.setDoc(window._fb.planDocRef, {}); closeReset(); showToast('Wyczyszczono'); }
+    catch (err) { console.error(err); showToast('Błąd resetu', true); }
   }
   window.resetAll = resetAll;
 
+  // ── TOAST ────────────────────────────────────────────────
   let toastTimer = null;
   function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
@@ -1144,21 +771,23 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
+  // ── KEYBOARD ─────────────────────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.getElementById('loginModal').classList.contains('active')) submitLogin();
+    if (e.key === 'Escape') { closeLogin(); closeReset(); }
+  });
+  document.getElementById('loginModal').addEventListener('click', e => { if (e.target.id === 'loginModal') closeLogin(); });
+  document.getElementById('resetModal').addEventListener('click', e => { if (e.target.id === 'resetModal') closeReset(); });
+
+  // ── INIT ──────────────────────────────────────────────────
   renderTabs();
   renderContent();
 
-  document.getElementById('loginModal').addEventListener('click', (e) => {
-    if (e.target.id === 'loginModal') closeLogin();
-  });
-  document.getElementById('resetModal').addEventListener('click', (e) => {
-    if (e.target.id === 'resetModal') closeReset();
-  });
-
   setTimeout(() => {
     if (!firebaseReady) {
-      hideLoadingOverlay();
+      hideLoading();
       document.getElementById('statusDot').className = 'status-dot error';
-      document.getElementById('statusText').textContent = 'Brak połączenia — sprawdź konfigurację Firebase';
+      document.getElementById('statusText').textContent = 'Brak połączenia — sprawdź Firebase config';
     }
   }, 8000);
 </script>
